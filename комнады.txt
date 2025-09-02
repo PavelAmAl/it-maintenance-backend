@@ -1,0 +1,46 @@
+1. GET (получить данные)
+fetch('http://localhost:3000/items')
+  .then(response => response.json())
+  .then(data => console.log(data))
+  .catch(error => console.error('Ошибка:', error));
+
+2. POST (создать новый ресурс)
+
+fetch('http://localhost:3000/items', {
+  method: 'POST', // метод POST
+  headers: { 'Content-Type': 'application/json' }, // указываем, что отправляем JSON
+  body: JSON.stringify({ name: 'Молоко', category: 'Напитки', price: 50 }) // тело запроса
+})
+.then(response => response.json())
+.then(data => console.log('Создано:', data))
+.catch(error => console.error('Ошибка:', error));
+
+3. PUT (полное обновление ресурса)
+
+fetch('http://localhost:3000/items/1', { // обновляем элемент с id=1
+  method: 'PUT',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ name: 'Молоко', category: 'Напитки', price: 60 }) // полное новое состояние объекта
+})
+.then(response => response.json())
+.then(data => console.log('Обновлено:', data))
+.catch(error => console.error('Ошибка:', error));
+
+4. PATCH (частичное обновление ресурса)
+
+fetch('http://localhost:3000/items/1', { // обновляем элемент с id=1
+  method: 'PATCH',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ price: 55 }) // обновляем только цену
+})
+.then(response => response.json())
+.then(data => console.log('Частично обновлено:', data))
+.catch(error => console.error('Ошибка:', error));
+
+5. DELETE (удаление ресурса)
+
+fetch('http://localhost:3000/items/1', { // удаляем элемент с id=1
+  method: 'DELETE'
+})
+.then(() => console.log('Удалено'))
+.catch(error => console.error('Ошибка:', error));
